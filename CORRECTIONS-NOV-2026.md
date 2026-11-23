@@ -56,3 +56,13 @@ NEW. "Aser Pantheon in action" section between Architecture and Capabilities: 11
 29. Hero: NEWS & MEDIA / Stories from our work / new intro.
 
 Cache-busting: `main.js` and `design-system.css` links now carry `?v=20261120`.
+
+---
+
+# News & Media update (23 Nov 2026)
+
+10 new stories added at the top of the news grid, in date order (Aug 18 – Nov 10, 2026), each linking to its LinkedIn post:
+Telecoms World Asia 2026 (featured card, Bangkok · Thailand), SIEW & ACES 2026, Digital Business Transformation Forum,
+InsuranceCom CE 2026, International Impact Forum Zurich (by Jags Rao), Solar & Storage Live Switzerland,
+InsurAngels Suisse Plenary, AWS Summit Zurich, EnergyCom 2026 (Events) and Malaysia's LSS6 (Company).
+The Venture Client Summit card (Jul 15) is now a regular card. Cache-busting on news-media.html is now `?v=20261123`.
