@@ -1372,85 +1372,6 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 
 
 /* =========================================================
-   AI LOADER — progress, status text, exit
-========================================================= */
-
-(() => {
-    "use strict";
-
-    const loader = document.getElementById("aiLoader");
-    if (!loader) return;
-
-    const root = document.documentElement;
-    if (root.classList.contains("al-skip")) {
-        loader.remove();
-        return;
-    }
-
-    root.classList.add("al-lock");
-
-    const bar = loader.querySelector(".al-bar span");
-    const pct = loader.querySelector(".al-pct");
-    const text = loader.querySelector(".al-text");
-    const steps = (text?.dataset.steps || "").split("|").filter(Boolean);
-
-    const MIN_TIME = 1900;
-    const MAX_TIME = 6000;
-    const start = performance.now();
-    let progress = 0;
-    let loaded = document.readyState === "complete";
-    let finished = false;
-    let stepIndex = 0;
-
-    const setProgress = (value) => {
-        progress = Math.max(progress, Math.min(100, value));
-        bar?.style.setProperty("--p", (progress / 100).toFixed(3));
-        if (pct) pct.textContent = `${Math.round(progress)}%`;
-
-        const next = Math.min(steps.length - 1, Math.floor(progress / (100 / steps.length)));
-        if (text && next !== stepIndex) {
-            stepIndex = next;
-            text.textContent = steps[stepIndex];
-            text.classList.remove("is-swapping");
-            void text.offsetWidth;
-            text.classList.add("is-swapping");
-        }
-    };
-
-    const finish = () => {
-        if (finished) return;
-        finished = true;
-        setProgress(100);
-        try { sessionStorage.setItem("aserLoaded", "1"); } catch (e) { /* storage blocked */ }
-        setTimeout(() => {
-            loader.classList.add("is-done");
-            root.classList.remove("al-lock");
-            setTimeout(() => loader.remove(), 1100);
-        }, 280);
-    };
-
-    const tick = () => {
-        if (finished) return;
-        const elapsed = performance.now() - start;
-        /* Ease towards 90% while loading; run to 100% once the page is ready */
-        const target = loaded
-            ? Math.min(100, (elapsed / MIN_TIME) * 100)
-            : 90 * (1 - Math.exp(-elapsed / 1400));
-        setProgress(target);
-
-        if ((loaded && elapsed >= MIN_TIME) || elapsed >= MAX_TIME) {
-            finish();
-            return;
-        }
-        requestAnimationFrame(tick);
-    };
-
-    window.addEventListener("load", () => { loaded = true; });
-    requestAnimationFrame(tick);
-})();
-
-
-/* =========================================================
    PLATFORM — architecture connectors drawn from the real
    card positions, so arrows never run into the cards.
 ========================================================= */
@@ -1683,4 +1604,28 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
         new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) loop(); }).observe(art);
     } else { running = true; loop(); }
     window.addEventListener("resize", draw);
+})();
+
+
+/* =========================================================
+   FINAL UPDATES (26 Nov 2026)
+   - Header logo: on the page it points to, it no longer reloads;
+     it simply scrolls back to the top.
+   - Contact CTAs (#contact-form) land below the fixed header.
+========================================================= */
+(() => {
+    "use strict";
+    const logo = document.querySelector(".site-header .logo");
+    if (!logo) return;
+    const norm = (path) => path.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    let target;
+    try { target = new URL(logo.getAttribute("href"), location.href); } catch (e) { return; }
+    if (norm(target.pathname) !== norm(location.pathname)) return;
+    logo.classList.add("is-current");
+    logo.setAttribute("aria-current", "page");
+    logo.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 })();

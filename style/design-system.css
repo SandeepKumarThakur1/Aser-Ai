@@ -5325,3 +5325,321 @@ body .way-partners .way-partner:hover {
         right: 0;
     }
 }
+
+
+/* =========================================================
+   FINAL UPDATES — 26 Nov 2026
+========================================================= */
+
+/* 3–4. Header logo: larger, no hover animation, no reload on its own page */
+.site-header .logo .logo-mark {
+    width: 56px;
+}
+
+.site-header .logo:hover .logo-mark {
+    transform: none;
+    filter: none;
+}
+
+.site-header .logo.is-current {
+    cursor: default;
+}
+
+@media (max-width: 1100px) {
+    .site-header .logo .logo-mark {
+        width: 50px;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header .logo .logo-mark {
+        width: 46px;
+    }
+}
+
+/* 5. Home hero: "Visibility" and "Foresight" highlighted inline */
+body .hero .hero-title .cyan {
+    display: inline;
+}
+
+/* 8. Problem diagram: longer label fits inside the circle */
+.problem-section .risk-title {
+    max-width: 78%;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.problem-section .risk-warning {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+    .problem-section .risk-title {
+        font-size: 13px;
+    }
+
+    .problem-section .risk-warning {
+        font-size: 26px;
+        margin-bottom: 4px;
+    }
+}
+
+/* 12. "Where foresight becomes practical": three stakeholders, stacked */
+body .aser5-section .aser5-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 30px;
+}
+
+body .aser5-section .aser5-benefit,
+body .aser5-section .aser5-benefit + .aser5-benefit {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 18px 0;
+    border-left: 0;
+    border-top: 1px solid rgba(91, 161, 196, .25);
+}
+
+body .aser5-section .aser5-benefit:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+body .aser5-section .aser5-benefit .aser5-icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(46, 232, 246, .28);
+    border-radius: 10px;
+    background: rgba(46, 232, 246, .06);
+}
+
+body .aser5-section .aser5-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ds-cyan, #2ee8f6);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body .aser5-section .aser5-benefit .aser5-label {
+    margin-bottom: 6px;
+}
+
+body .aser5-section .aser5-benefit p {
+    margin: 0;
+}
+
+/* 10. Tighter, consistent vertical rhythm between sections (all pages) */
+:root {
+    --ds-section-tight: clamp(44px, 4.6vw, 64px);
+    --ds-cta-tight: clamp(56px, 5.6vw, 80px);
+}
+
+main > .problem-section {
+    padding-top: var(--ds-section-tight) !important;
+    padding-bottom: 40px !important;
+}
+
+main > .aser3-section .aser3-wrap {
+    padding-top: 48px !important;
+    padding-bottom: var(--ds-section-tight) !important;
+}
+
+main > .aser4-section,
+main > .aser5-section,
+main > .way-partners,
+main > .pg-section,
+main > .architecture,
+main > .pia-section,
+main > .capabilities,
+main > .insurance-challenge,
+main > .insurance-capabilities,
+main > .insurance-standards,
+main > .insurance-audience,
+main > .operational-challenge,
+main > .solution-capabilities,
+main > .solution-process,
+main > .solution-audience,
+main > .research-approach,
+main > .research-process {
+    padding-top: var(--ds-section-tight) !important;
+    padding-bottom: var(--ds-section-tight) !important;
+}
+
+main > .ds-cta-band,
+main > .pw-cta,
+main > .pg-cta,
+main > .closing-cta,
+main > .solution-cta,
+main > .insurance-cta {
+    padding-top: var(--ds-cta-tight) !important;
+    padding-bottom: var(--ds-cta-tight) !important;
+}
+
+/* 20. Platform: persistent Pantheon slogan, top-middle under the header */
+.pantheon-slogan-bar {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    z-index: 990;
+    display: flex;
+    justify-content: center;
+    padding: 9px var(--ds-gutter, 20px);
+    background: rgba(1, 12, 22, .72);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-top: 1px solid rgba(46, 232, 246, .10);
+    border-bottom: 1px solid rgba(46, 232, 246, .18);
+}
+
+.pantheon-slogan-bar p {
+    margin: 0;
+    text-align: center;
+    font-family: var(--ds-display, "Space Grotesk", sans-serif);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    line-height: 1.35;
+    color: var(--ds-text, #e9f1f7);
+}
+
+.pantheon-slogan-bar strong {
+    font-weight: 600;
+    color: var(--ds-cyan, #2ee8f6);
+}
+
+.pantheon-slogan-bar span {
+    color: var(--ds-cyan, #2ee8f6);
+}
+
+body.has-slogan-bar {
+    padding-top: 116px;
+}
+
+html:has(body.has-slogan-bar) {
+    scroll-padding-top: 128px;
+}
+
+@media (max-width: 1100px) {
+    .pantheon-slogan-bar {
+        top: 68px;
+    }
+
+    body.has-slogan-bar {
+        padding-top: 106px;
+    }
+}
+
+@media (max-width: 560px) {
+    .pantheon-slogan-bar {
+        padding: 7px 14px;
+    }
+
+    .pantheon-slogan-bar p {
+        font-size: 12px;
+    }
+
+    body.has-slogan-bar {
+        padding-top: 120px;
+    }
+}
+
+/* 16 etc. Contact CTAs land on the form, clear of the fixed header */
+#contact-form {
+    scroll-margin-top: 84px;
+}
+
+/* 42. Contact: regional positioning sub-line */
+.pg-offices-sub,
+.pg-section .pg-heading h2 + p {
+    margin-top: 10px;
+}
+
+/* 39. News: no side graphic — the grid follows the hero directly */
+.pg-news-page .pg-news-hero .pg-hero-inner {
+    grid-template-columns: 1fr;
+}
+
+.pg-news-page main > .pg-news-section {
+    padding-top: 36px !important;
+}
+
+/* 7. Problem question keeps "what's coming next?" on the second line */
+body .problem-section .problem-title {
+    max-width: 1100px;
+}
+
+/* 25. Insurance hero heading on two lines, as specified */
+@media (min-width: 1101px) {
+    .insurance-hero .insurance-hero-content h1 {
+        font-size: min(54px, 3.4vw);
+    }
+
+    .insurance-hero .insurance-hero-content h1 span {
+        white-space: nowrap;
+    }
+}
+
+/* 28. Emerging Use Cases hero heading on two lines */
+@media (min-width: 1101px) {
+    .research-hero .research-hero-copy h1 {
+        font-size: min(54px, 3.6vw);
+    }
+
+    .research-hero .research-hero-copy h1 span {
+        white-space: nowrap;
+    }
+}
+
+/* 37. News hero heading on one line, with a little air before the grid */
+@media (min-width: 760px) {
+    .pg-news-page .pg-news-hero h1 {
+        white-space: nowrap;
+    }
+}
+
+.pg-news-page section.pg-hero.pg-news-hero {
+    padding-bottom: 28px !important;
+}
+
+/* 10. Problem section sizes to its content (removes the empty band
+   before "How ASER AI delivers") */
+main > .problem-section {
+    min-height: 0 !important;
+}
+
+/* Mobile: slogan breaks cleanly into two lines */
+@media (max-width: 560px) {
+    .pantheon-slogan-bar span {
+        display: block;
+    }
+}
+
+/* Mobile: BESS focus note wraps instead of running off-screen */
+@media (max-width: 768px) {
+    body .aser5-section .aser5-note {
+        white-space: normal;
+        text-align: center;
+    }
+
+    body .aser5-section .aser5-note span {
+        flex: 1 1 auto;
+    }
+
+    body .aser5-section .aser5-note::before,
+    body .aser5-section .aser5-note::after {
+        display: none;
+    }
+}

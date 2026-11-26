@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+    <link rel="shortcut icon" href="./favicon.ico">
     <meta name="theme-color" content="#010d18">
     <meta name="description" content="Latest news, partnerships, events and milestones from ASER AI.">
     <title>News &amp; Media | ASER AI</title>
@@ -12,152 +14,19 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./style/main.css">
-    <link rel="stylesheet" href="./style/responsive.css">
-    <link rel="stylesheet" href="./style/design-system.css?v=20261123">
+    <link rel="stylesheet" href="./style/main.css?v=20261126">
+    <link rel="stylesheet" href="./style/responsive.css?v=20261126">
+    <link rel="stylesheet" href="./style/design-system.css?v=20261126">
     <style>
-        section.pg-hero.has-art {
+        /* Hero without side graphic: the news grid follows the subline directly */
+        section.pg-hero.pg-news-hero {
             padding-bottom: 0 !important;
-            padding-top: 70px !important;
+            padding-top: 64px !important;
         }
     </style>
 </head>
 
 <body class="pg-news-page">
-
-    <!-- AI LOADER -->
-    <script>try { if (sessionStorage.getItem("aserLoaded")) document.documentElement.classList.add("al-skip") } catch (e) { }</script>
-    <div class="ai-loader" id="aiLoader" role="status" aria-live="polite" aria-label="Loading ASER AI">
-        <div class="al-grid" aria-hidden="true"></div>
-        <div class="al-core">
-            <svg class="al-net" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-                <circle class="al-orbit al-orbit-1" cx="200" cy="200" r="150" />
-                <circle class="al-orbit al-orbit-2" cx="200" cy="200" r="98" />
-                <circle class="al-scan" cx="200" cy="200" r="178" />
-                <g class="al-links">
-                    <line x1="350" y1="200" x2="285" y2="249" style="--i:0" />
-                    <line x1="350" y1="200" x2="285" y2="151" style="--i:1" />
-                    <line x1="306" y1="306" x2="285" y2="249" style="--i:2" />
-                    <line x1="306" y1="306" x2="200" y2="298" style="--i:3" />
-                    <line x1="200" y1="350" x2="200" y2="298" style="--i:4" />
-                    <line x1="200" y1="350" x2="285" y2="249" style="--i:5" />
-                    <line x1="94" y1="306" x2="115" y2="249" style="--i:6" />
-                    <line x1="94" y1="306" x2="200" y2="298" style="--i:7" />
-                    <line x1="50" y1="200" x2="115" y2="249" style="--i:8" />
-                    <line x1="50" y1="200" x2="115" y2="151" style="--i:9" />
-                    <line x1="94" y1="94" x2="115" y2="151" style="--i:10" />
-                    <line x1="94" y1="94" x2="200" y2="102" style="--i:11" />
-                    <line x1="200" y1="50" x2="200" y2="102" style="--i:12" />
-                    <line x1="200" y1="50" x2="285" y2="151" style="--i:13" />
-                    <line x1="306" y1="94" x2="285" y2="151" style="--i:14" />
-                    <line x1="306" y1="94" x2="200" y2="102" style="--i:15" />
-                    <line x1="285" y1="249" x2="200" y2="200" style="--i:16" />
-                    <line x1="200" y1="298" x2="200" y2="200" style="--i:17" />
-                    <line x1="115" y1="249" x2="200" y2="200" style="--i:18" />
-                    <line x1="115" y1="151" x2="200" y2="200" style="--i:19" />
-                    <line x1="200" y1="102" x2="200" y2="200" style="--i:20" />
-                    <line x1="285" y1="151" x2="200" y2="200" style="--i:21" />
-                </g>
-                <g class="al-pulses">
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="0.00s" repeatCount="indefinite" path="M350 200 L 285 249" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="0.17s" repeatCount="indefinite" path="M350 200 L 285 151" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.90s" begin="0.34s" repeatCount="indefinite" path="M306 306 L 285 249" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="2.15s" begin="0.51s" repeatCount="indefinite" path="M306 306 L 200 298" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="0.68s" repeatCount="indefinite" path="M200 350 L 200 298" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="0.85s" repeatCount="indefinite" path="M200 350 L 285 249" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.90s" begin="1.02s" repeatCount="indefinite" path="M94 306 L 115 249" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="2.15s" begin="1.19s" repeatCount="indefinite" path="M94 306 L 200 298" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="0.16s" repeatCount="indefinite" path="M50 200 L 115 249" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="0.33s" repeatCount="indefinite" path="M50 200 L 115 151" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.90s" begin="0.50s" repeatCount="indefinite" path="M94 94 L 115 151" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="2.15s" begin="0.67s" repeatCount="indefinite" path="M94 94 L 200 102" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="0.84s" repeatCount="indefinite" path="M200 50 L 200 102" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="1.01s" repeatCount="indefinite" path="M200 50 L 285 151" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.90s" begin="1.18s" repeatCount="indefinite" path="M306 94 L 285 151" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="2.15s" begin="0.15s" repeatCount="indefinite" path="M306 94 L 200 102" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="0.32s" repeatCount="indefinite" path="M285 249 L 200 200" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="0.49s" repeatCount="indefinite" path="M200 298 L 200 200" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.90s" begin="0.66s" repeatCount="indefinite" path="M115 249 L 200 200" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="2.15s" begin="0.83s" repeatCount="indefinite" path="M115 151 L 200 200" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.40s" begin="1.00s" repeatCount="indefinite" path="M200 102 L 200 200" />
-                    </circle>
-                    <circle r="2.4">
-                        <animateMotion dur="1.65s" begin="1.17s" repeatCount="indefinite" path="M285 151 L 200 200" />
-                    </circle>
-                </g>
-                <g class="al-nodes">
-                    <circle class="al-n-out" cx="350" cy="200" r="4" style="--i:0" />
-                    <circle class="al-n-out" cx="306" cy="306" r="4" style="--i:1" />
-                    <circle class="al-n-out" cx="200" cy="350" r="4" style="--i:2" />
-                    <circle class="al-n-out" cx="94" cy="306" r="4" style="--i:3" />
-                    <circle class="al-n-out" cx="50" cy="200" r="4" style="--i:4" />
-                    <circle class="al-n-out" cx="94" cy="94" r="4" style="--i:5" />
-                    <circle class="al-n-out" cx="200" cy="50" r="4" style="--i:6" />
-                    <circle class="al-n-out" cx="306" cy="94" r="4" style="--i:7" />
-                    <circle class="al-n-in" cx="285" cy="249" r="5" style="--i:8" />
-                    <circle class="al-n-in" cx="200" cy="298" r="5" style="--i:9" />
-                    <circle class="al-n-in" cx="115" cy="249" r="5" style="--i:10" />
-                    <circle class="al-n-in" cx="115" cy="151" r="5" style="--i:11" />
-                    <circle class="al-n-in" cx="200" cy="102" r="5" style="--i:12" />
-                    <circle class="al-n-in" cx="285" cy="151" r="5" style="--i:13" />
-                </g>
-            </svg>
-            <div class="al-logo">
-                <span class="al-logo-ring"></span>
-                <img src="./assets/images/aser-logo.png" alt="" width="64" height="61">
-            </div>
-        </div>
-        <div class="al-brand">ASER <span>AI</span></div>
-        <div class="al-status">
-            <span class="al-dot"></span>
-            <span class="al-text"
-                data-steps="Connecting asset signals|Modelling risk pathways|Generating foresight">Connecting asset
-                signals</span>
-        </div>
-        <div class="al-bar"><span></span></div>
-        <span class="al-pct" aria-hidden="true">0%</span>
-    </div>
 
     <header class="site-header">
 
@@ -175,8 +44,8 @@
                 </button>
                 <div class="nav-dropdown-menu" id="solutionsMenu">
                     <a href="./operational-intelligence.html">Battery Energy Storage Systems</a>
-                    <a href="./insurance-intelligence.html">Insurance Intelligence</a>
-                    <a href="./research-development.html">Research &amp; Development</a>
+                    <a href="./insurance-intelligence.html">Insurance Risk Intelligence</a>
+                    <a href="./research-development.html">Emerging Use Cases</a>
                 </div>
             </div>
 
@@ -211,7 +80,7 @@
     <main class="pg-page">
 
         <!-- PAGE HERO -->
-        <section class="pg-hero has-art">
+        <section class="pg-hero pg-news-hero">
             <svg class="pg-hero-net" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
                 focusable="false">
                 <g class="pg-net-waves">
@@ -303,56 +172,9 @@
             <div class="pg-hero-inner">
                 <div>
                     <span class="pg-eyebrow reveal delay-1">NEWS &amp; MEDIA</span>
-                    <h1 class="reveal delay-1">Stories from <span>our work</span></h1>
-                    <p class="reveal delay-2">Partnerships, industry events, recognition and company milestones from
+                    <h1 class="reveal delay-1">Stories from <span>Our Journey</span></h1>
+                    <p class="reveal delay-2">Partnerships, industry events, recognition and milestones from
                         across the ASER AI journey.</p>
-                </div>
-                <div class="pg-hero-art reveal delay-2">
-                    <svg viewBox="0 0 520 380" class="ha-svg" aria-hidden="true" focusable="false">
-                        <circle class="ha-wave" cx="120" cy="190" r="30" style="--i:0" />
-                        <circle class="ha-wave" cx="120" cy="190" r="30" style="--i:1" />
-                        <circle class="ha-wave" cx="120" cy="190" r="30" style="--i:2" />
-                        <circle class="ha-wave" cx="120" cy="190" r="30" style="--i:3" />
-                        <path class="ha-draw ha-faint" d="M150 190 C 200 190, 200 107, 250 107" style="--i:0" />
-                        <path class="ha-draw ha-faint" d="M150 190 C 200 190, 200 202, 250 202" style="--i:1" />
-                        <path class="ha-draw ha-faint" d="M150 190 C 200 190, 200 297, 250 297" style="--i:2" />
-                        <circle class="ha-dot" r="3">
-                            <animateMotion dur="2s" begin="0.0s" repeatCount="indefinite"
-                                path="M150 190 C 200 190, 200 107, 250 107" />
-                        </circle>
-                        <circle class="ha-dot" r="3">
-                            <animateMotion dur="2s" begin="0.6s" repeatCount="indefinite"
-                                path="M150 190 C 200 190, 200 202, 250 202" />
-                        </circle>
-                        <circle class="ha-dot" r="3">
-                            <animateMotion dur="2s" begin="1.2s" repeatCount="indefinite"
-                                path="M150 190 C 200 190, 200 297, 250 297" />
-                        </circle>
-                        <circle class="ha-core-glow" cx="120" cy="190" r="40" />
-                        <circle class="ha-core" cx="120" cy="190" r="32" />
-                        <path class="ha-icon" d="M106 202v-24l26-10v44l-26-10zM100 182h6v16h-6z" />
-                        <g class="ha-card ha-slide" style="--i:0" transform="translate(250 70)">
-                            <rect width="240" height="74" rx="10" />
-                            <rect class="ha-tag" x="16" y="14" width="56" height="12" rx="6" />
-                            <rect class="ha-txt" x="16" y="36" width="180" height="7" rx="3.5" />
-                            <rect class="ha-txt ha-txt2" x="16" y="51" width="120" height="7" rx="3.5" />
-                            <circle class="ha-live" cx="220" cy="20" r="4" />
-                        </g>
-                        <g class="ha-card ha-slide" style="--i:1" transform="translate(250 165)">
-                            <rect width="240" height="74" rx="10" />
-                            <rect class="ha-tag" x="16" y="14" width="56" height="12" rx="6" />
-                            <rect class="ha-txt" x="16" y="36" width="220" height="7" rx="3.5" />
-                            <rect class="ha-txt ha-txt2" x="16" y="51" width="160" height="7" rx="3.5" />
-                            <circle class="ha-live" cx="220" cy="20" r="4" />
-                        </g>
-                        <g class="ha-card ha-slide" style="--i:2" transform="translate(250 260)">
-                            <rect width="240" height="74" rx="10" />
-                            <rect class="ha-tag" x="16" y="14" width="56" height="12" rx="6" />
-                            <rect class="ha-txt" x="16" y="36" width="160" height="7" rx="3.5" />
-                            <rect class="ha-txt ha-txt2" x="16" y="51" width="100" height="7" rx="3.5" />
-                            <circle class="ha-live" cx="220" cy="20" r="4" />
-                        </g>
-                    </svg>
                 </div>
             </div>
         </section>
@@ -363,7 +185,6 @@
                 <div class="pg-news-toolbar reveal">
                     <div class="pg-heading pg-heading-left">
                         <span class="pg-eyebrow">LATEST NEWS</span>
-                        <h2>Milestones <span>and moments.</span></h2>
                     </div>
                     <div class="pg-filters" role="group" aria-label="Filter news by category"><button type="button"
                             class="pg-filter is-active" data-filter="all" aria-pressed="true">All</button><button
@@ -689,7 +510,7 @@
                 <h2 id="newsCtaTitle">Follow our progress.<br><span>Be part of what's next.</span></h2>
                 <p>Stay connected with ASER AI as we build partnerships, advance predictive risk intelligence and bring
                     new possibilities to critical infrastructure.</p>
-                <a href="./contact.html" class="hero-button ds-button">Connect with ASER AI <span>→</span></a>
+                <a href="./contact.html#contact-form" class="hero-button ds-button">Connect with ASER AI <span>→</span></a>
             </div>
         </section>
 
@@ -727,9 +548,9 @@
                 <div class="aser-footer-col aser-footer-solutions">
                     <h3>Solutions</h3>
                     <ul>
-                        <li><a href="./operational-intelligence.html">Battery Energy Storage<br>System</a></li>
-                        <li><a href="./insurance-intelligence.html">Insurance Intelligence</a></li>
-                        <li><a href="./research-development.html">Research and<br>Development</a></li>
+                        <li><a href="./operational-intelligence.html">Battery Energy Storage<br>Systems</a></li>
+                        <li><a href="./insurance-intelligence.html">Insurance Risk Intelligence</a></li>
+                        <li><a href="./research-development.html">Emerging Use Cases</a></li>
                     </ul>
                 </div>
 
@@ -737,6 +558,12 @@
                 <div class="aser-footer-col aser-footer-contact-col">
                     <h3>Contact</h3>
                     <ul class="aser-footer-contact-list">
+                        <li>
+                            <a href="tel:+41795051274" class="aser-footer-contact-link">
+                                <span class="aser-footer-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                                <span class="aser-footer-contact-text">+41 79 505 12 74</span>
+                            </a>
+                        </li>
                         <li>
                             <a href="tel:+60122299584" class="aser-footer-contact-link">
                                 <span class="aser-footer-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
@@ -782,7 +609,7 @@
         </div>
     </footer>
 
-    <script src="./script/main.js?v=20261123" defer></script>
+    <script src="./script/main.js?v=20261126" defer></script>
 </body>
 
 </html>

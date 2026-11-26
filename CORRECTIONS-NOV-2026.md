@@ -66,3 +66,59 @@ Telecoms World Asia 2026 (featured card, Bangkok · Thailand), SIEW & ACES 2026,
 InsuranceCom CE 2026, International Impact Forum Zurich (by Jags Rao), Solar & Storage Live Switzerland,
 InsurAngels Suisse Plenary, AWS Summit Zurich, EnergyCom 2026 (Events) and Malaysia's LSS6 (Company).
 The Venture Client Summit card (Jul 15) is now a regular card. Cache-busting on news-media.html is now `?v=20261123`.
+
+---
+
+# Final updates (26 Nov 2026) — 45 points
+
+New CSS is at the end of `style/design-system.css` (block "FINAL UPDATES — 26 Nov 2026");
+new JS at the end of `script/main.js`. Cache-busting on all pages is now `?v=20261126`.
+
+## Site-wide
+1. 0–100% loading screen removed from every page (markup and script). Visitors land straight on the page.
+2. Netlify branding: the site had no favicon, so browsers showed Netlify's. Added an ASER favicon
+   (`favicon.ico`, `assets/images/favicon.png`). The `aser-ai.netlify.app` address itself only goes away
+   once a custom domain (e.g. aser.ai) is connected in Netlify → Domain management.
+3. Header logo larger (46 → 56 px desktop, 50 tablet, 46 phone).
+4. Logo has no hover animation; on the page it links to it scrolls to the top instead of reloading.
+10. Section spacing tightened and made consistent on all pages (content sections 64 px, closing bands 80 px).
+    Home gap before "How ASER AI delivers" reduced from 232 px to 109 px (−53%).
+13. Footer: "Battery Energy Storage Systems".
+14. "Insurance Risk Intelligence" in footer and Solutions menu.
+15. Footer: +41 79 505 12 74 added first, +60 12 229 9584 kept.
+16/21/23/24/26/30/35. Every Request a Demo / pilot / Introduce Yourself / Connect CTA now opens
+    `contact.html#contact-form` (the form section). Nav "Contact us" still opens the top of the Contact page.
+19. Main page headings in title case on every page.
+29. "Research & Development" → "Emerging Use Cases" in nav, footer, page title, eyebrow and About page link.
+
+## Home
+5. "Risk Visibility to Risk Foresight." with Visibility and Foresight highlighted. 6. New hero text.
+7. "…But can you see what's coming next?" 8. "Changing Risk Profile and Negative Consequences".
+9. "Financial Position". 11. "RUL". 12. Third stakeholder (Capital Providers and Asset Lenders);
+   stakeholders stacked vertically with matching line icons.
+
+## Platform
+17–19. "From Asset Data to Risk Foresight." 20. Sticky slogan bar under the header:
+"ASER Pantheon: Anticipate the Unknown. Protect What You Own." 21. Request a Demo → contact form.
+
+## BESS / Insurance / Emerging Use Cases
+22. "From Operational Visibility to Performance and Risk Foresight." 23–24. Both CTAs → contact form.
+25. "From Asset Signals to Loss Prevention Intelligence." 26. "Discuss an Insurance Operational Pilot";
+    both CTAs → contact form. 27. "Loss prevention intelligence" card.
+28. "Extending Risk Foresight. Exploring New Possibilities." 30. "Discover Emerging Applications" →
+    Emerging Applications section; "Explore an Emerging Application Opportunity" → contact form.
+
+## Company pages
+31. "Built on Experience. Driven by Risk Foresight." 32. "Leadership at the Intersection of Energy, Risk and AI."
+33. Team CTA: "See how our expertise brings risk foresight to life." + "Explore Pantheon →" (Platform page).
+34. "Bring Your Perspective. Help Build Risk Foresight." 35. Introduce Yourself → contact form.
+36. "Backed by Partners Who Bring More than Capital."
+
+## News & Media
+37. "Stories from Our Journey". 38. "Milestones and moments" heading removed.
+39. Right-side hero animation removed; news grid follows the sub-line directly.
+
+## Contact
+40. "Let's Talk." 41. Sub-line lists Kuala Lumpur, Singapore, India and Switzerland.
+42. "Two Regions, One Team" / "Southeast Asia and Europe". 43. +41 79 505 12 74 added.
+44. Headphone icon → phone icon. 45. Closing CTA band removed. (Duplicate spam-trap field also removed.)
