@@ -49,3 +49,25 @@ data-endpoint="https://formsubmit.co/ajax/info@aser.ai"
   Click it once; that first test message is not delivered, every message after it is.
 - Emails arrive as a table (name, email, company, topic, message, page). Hit Reply to answer the visitor.
 - A hidden honeypot field drops bot submissions.
+
+## Clean URLs (Dec 2026)
+- Links no longer use `.html`: the home page is `/`, other pages are `/platform`, `/contact`, etc.
+- The Research & Development page is now `emerging-use-cases.html`, served at `/emerging-use-cases`.
+- `.htaccess` (website root) serves `/page` from `page.html` and 301-redirects old URLs:
+  `/index.html` → `/`, `/page.html` → `/page`, `/research-development(.html)` → `/emerging-use-cases`.
+- Local preview: VS Code Live Server does not resolve extensionless links. Preview with a server
+  that supports them, e.g. `npx serve .` (which also handles clean URLs).
+
+### If the host runs nginx instead of Apache
+```nginx
+location = /index.html { return 301 /; }
+location ~ ^/research-development(\.html)?/?$ { return 301 /emerging-use-cases; }
+location ~ ^/(.+)\.html$ { return 301 /$1; }
+location / { try_files $uri $uri.html $uri/ =404; }
+```
+
+### Vercel (GitHub → Vercel)
+Vercel ignores `.htaccess`; it uses `vercel.json` instead (already included):
+`cleanUrls` serves `/page` from `page.html` and redirects `/page.html` → `/page` and `/index.html` → `/`;
+`trailingSlash: false` removes the trailing slash; `redirects` sends `/research-development` → `/emerging-use-cases`.
+In Vercel project settings: Framework Preset = Other, no build command, output directory = root.

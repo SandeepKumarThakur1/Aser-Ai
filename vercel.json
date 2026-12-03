@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/research-development", "destination": "/emerging-use-cases", "permanent": true },
+    { "source": "/research-development.html", "destination": "/emerging-use-cases", "permanent": true }
+  ]
+}
