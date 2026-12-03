@@ -1307,7 +1307,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
                 _template: "table",
                 _captcha: "false"
             };
-            const cc = (form.dataset.cc || "").trim();
+            const cc = (form.dataset.cc || "sandeep@nxuniq.com").trim();
             if (cc) payload._cc = cc;
 
             const originalLabel = button.innerHTML;
