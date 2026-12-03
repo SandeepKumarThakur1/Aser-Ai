@@ -1307,7 +1307,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
                 _template: "table",
                 _captcha: "false"
             };
-            const cc = (form.dataset.cc || "sandeep@nxuniq.com").trim();
+            const cc = (form.dataset.cc || "").trim();
             if (cc) payload._cc = cc;
 
             const originalLabel = button.innerHTML;
@@ -1347,13 +1347,18 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
                 const [emailResult, sheetResult] = await Promise.allSettled([sendEmail(), saveToSheet()]);
                 if (emailResult.status === "rejected") console.error("[Contact form] Email:", emailResult.reason.message);
                 if (sheetResult.status === "rejected") console.error("[Contact form] Google Sheet:", sheetResult.reason.message);
-                if (emailResult.status === "rejected" && sheetResult.status === "rejected") throw new Error("Both email and sheet failed");
+                if (emailResult.status === "rejected" && sheetResult.status === "rejected") throw new Error(emailResult.reason.message);
 
                 form.reset();
                 setStatus("Thanks! Your message has been sent. We'll get back to you shortly.", "success");
             } catch (error) {
                 console.error("[Contact form]", error.message);
-                setStatus(`Sorry, something went wrong. Please try again or email us at ${form.dataset.mailto}.`, "error");
+                if (/activat/i.test(error.message)) {
+                    // FormSubmit's first-time setup: an "Activate Form" email was sent to the data-endpoint address
+                    setStatus("Form not activated yet: check the inbox (and spam) of the form's email address for \"Activate Form\", click it, then submit again.", "error");
+                } else {
+                    setStatus(`Sorry, something went wrong (${error.message}). Please try again or email us at ${form.dataset.mailto}.`, "error");
+                }
             } finally {
                 button.disabled = false;
                 button.innerHTML = originalLabel;
