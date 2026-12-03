@@ -28,7 +28,7 @@ Sheet: https://docs.google.com/spreadsheets/d/1IKM527g2hEnrMbW5WyoYVI0QX4Ux4Syri
 Open `contact.html`, find this line and replace the placeholder:
 
 ```html
-data-sheet="PASTE_YOUR_WEB_APP_URL_HERE"
+data-sheet="https://docs.google.com/spreadsheets/d/1IKM527g2hEnrMbW5WyoYVI0QX4Ux4SyriXluUypJuR4/edit?usp=sharing"
 ```
 
 →
