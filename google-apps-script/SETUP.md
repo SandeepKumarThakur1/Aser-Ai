@@ -1,9 +1,9 @@
 # Contact form → Google Sheets setup
 
-The contact form on `contact.html` sends every submission to your Google Sheet
-and emails an alert to **info@aser.ai**. This takes about 5 minutes and only has to be done once.
+The contact form on `contact.html` emails every submission to **info@aser.ai** (CC **sandeep@nxuniq.com**) through FormSubmit,
+and also saves it as a row in your Google Sheet. This takes about 5 minutes and only has to be done once.
 
-Sheet: https://docs.google.com/spreadsheets/d/1zsL0RH6ubtYufug3tw0mSMGtRTanPqEOc7_vMS9m624/edit
+Sheet: https://docs.google.com/spreadsheets/d/1IKM527g2hEnrMbW5WyoYVI0QX4Ux4SyriXluUypJuR4/edit
 
 ## 1. Add the script
 1. Open the Google Sheet above (signed in with the account that owns it).
@@ -28,20 +28,20 @@ Sheet: https://docs.google.com/spreadsheets/d/1zsL0RH6ubtYufug3tw0mSMGtRTanPqEOc
 Open `contact.html`, find this line and replace the placeholder:
 
 ```html
-data-endpoint="PASTE_YOUR_WEB_APP_URL_HERE"
+data-sheet="PASTE_YOUR_WEB_APP_URL_HERE"
 ```
 
 →
 
 ```html
-data-endpoint="https://script.google.com/macros/s/AKfy..../exec"
+data-sheet="https://script.google.com/macros/s/AKfy..../exec"
 ```
 
 Upload the site. Done.
 
 ## 5. Test
 - Open the Web App URL in your browser. You should see `"ASER AI contact endpoint is running."`
-- Submit the form on the site. A row appears in **Contact Submissions**, and an email arrives at info@aser.ai.
+- Submit the form on the site. A row appears in **Contact Submissions**, and an email arrives at info@aser.ai with sandeep@nxuniq.com in CC.
 
 ## Notes
 - **Changed Code.gs later?** Use **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**.
@@ -49,6 +49,6 @@ Upload the site. Done.
 - **Email alerts:** change or blank out `NOTIFY_EMAIL` in `Code.gs`. Free Gmail accounts can send ~100 alerts/day; Workspace accounts ~1,500.
   If the limit is hit, rows are still saved.
 - **Spam:** the form has a hidden honeypot field; bot submissions are silently dropped.
-- **Until the URL is pasted**, the form shows "The form isn't connected yet" instead of sending. It never opens Gmail/Outlook.
+- **Until the URL is pasted**, emails still go out; only the sheet row is skipped.
 - **Still opening Gmail/Outlook?** Your browser is using the old `main.js`. Hard refresh (Ctrl+Shift+R) or upload the new `script/main.js`.
 - Columns saved: Submitted at (Malaysia time), Full name, Email, Company, Topic, Message, Page.

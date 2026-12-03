@@ -7,9 +7,9 @@
  */
 
 // ---------- Settings ----------
-const SHEET_ID     = '1zsL0RH6ubtYufug3tw0mSMGtRTanPqEOc7_vMS9m624';
+const SHEET_ID     = '1IKM527g2hEnrMbW5WyoYVI0QX4Ux4SyriXluUypJuR4';
 const SHEET_NAME   = 'Contact Submissions';          // tab is created automatically
-const NOTIFY_EMAIL = 'info@aser.ai';                 // set to '' to turn off email alerts
+const NOTIFY_EMAIL = '';   // emails are already sent by FormSubmit (info@aser.ai, cc sandeep@nxuniq.com); leave '' to avoid duplicates
 const TIMEZONE     = 'Asia/Kuala_Lumpur';
 
 const HEADERS = ['Submitted at', 'Full name', 'Email', 'Company', 'Topic', 'Message', 'Page'];

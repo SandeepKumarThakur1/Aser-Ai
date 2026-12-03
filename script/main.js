@@ -1244,6 +1244,8 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
         const button = form.querySelector(".pg-form-submit");
         const endpoint = (form.dataset.endpoint || "").trim();
         const hasEndpoint = /^https:\/\/formsubmit\.co\/ajax\/.+/.test(endpoint);
+        const sheetUrl = (form.dataset.sheet || "").trim();
+        const hasSheet = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(sheetUrl);
 
         const setStatus = (text, type = "") => {
             status.textContent = text;
@@ -1305,20 +1307,47 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
                 _template: "table",
                 _captcha: "false"
             };
+            const cc = (form.dataset.cc || "").trim();
+            if (cc) payload._cc = cc;
 
             const originalLabel = button.innerHTML;
             button.disabled = true;
             button.innerHTML = "Sending…";
             setStatus("");
 
-            try {
+            // 1) Email via FormSubmit
+            const sendEmail = async () => {
                 const response = await fetch(endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json", "Accept": "application/json" },
                     body: JSON.stringify(payload)
                 });
                 const result = await response.json().catch(() => ({}));
-                if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "Request failed");
+                if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "Email request failed");
+            };
+
+            // 2) Save a row in Google Sheets via Apps Script (no-cors: response can't be read)
+            const saveToSheet = async () => {
+                if (!hasSheet) throw new Error("data-sheet URL not set in contact.html");
+                await fetch(sheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: new URLSearchParams({
+                        name: get("name"),
+                        email: get("email"),
+                        company: get("company"),
+                        topic: get("topic"),
+                        message: get("message"),
+                        page: window.location.href
+                    })
+                });
+            };
+
+            try {
+                const [emailResult, sheetResult] = await Promise.allSettled([sendEmail(), saveToSheet()]);
+                if (emailResult.status === "rejected") console.error("[Contact form] Email:", emailResult.reason.message);
+                if (sheetResult.status === "rejected") console.error("[Contact form] Google Sheet:", sheetResult.reason.message);
+                if (emailResult.status === "rejected" && sheetResult.status === "rejected") throw new Error("Both email and sheet failed");
 
                 form.reset();
                 setStatus("Thanks! Your message has been sent. We'll get back to you shortly.", "success");
